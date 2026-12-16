@@ -23,6 +23,17 @@ app.get("/", (req, res) => {
     return res.status(500).json({ message: error.message });
   }
 });
+app.get("/invoicing", (req, res) => {
+  try {
+    return res.status(200).json("Bienvenue sur la route de test");
+  } catch (error) {
+    // status 500 = l'erreur vient du serveur
+    return res.status(500).json({ message: error.message });
+  }
+});
+// Route d'authentification : inscription, login, déconnexion
+app.use("/auth", require("./features/auth/routes"));
+
 // app.get("/", (req, res) => {
 //   try {
 //     return res.status(200).json("Bienvenue sur la route de test");
