@@ -16,7 +16,7 @@ const signup = async (req, res) => {
     const { firstName, lastName, email, phone, password } = req.body;
 
     // ------------------ Les vérifications -----------------------------
-    // Tous les champs sont ils présents?
+    // On vérifie que tous les champs sont présents
     if (
       !firstName?.trim() ||
       !lastName?.trim() ||
@@ -95,7 +95,7 @@ const signup = async (req, res) => {
         .json({ message: "Le numéro de téléphone est invalide" });
     }
 
-    // ------------------ L'email existent-il déja en base ------------------
+    // ------------------ L'email existent-il déja en base ? ------------------
 
     // On compare ce qui est comparable : c-a-d sans espaces et en minuscules comme enregistré par le model
     const existingUserMail = await User.findOne({
