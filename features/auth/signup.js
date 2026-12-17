@@ -2,9 +2,24 @@
 // auth/signup.js : Création d'un compte
 // =====================================================================
 
-const signup = (req, res) => {
+const User = require("./../../models/User");
+
+const signup = async (req, res) => {
   try {
-    return res.status(201).json("Route d'inscription");
+    const newUser = new User(req.body);
+    await newUser.save();
+    return res.status(201).json(newUser);
+    //     {
+    //     "firstName": "barbara",
+    //     "lastName": "test",
+    //     "email": "test@mail.com",
+    //     "phone": "0600000000",
+    //     "passwordHash": "faux-hash",
+    //     "_id": "6b23b61a337e8dd0e2a036c8",
+    //     "createdAt": "2026-12-17T10:14:50.823Z",
+    //     "updatedAt": "2026-12-17T10:14:50.823Z",
+    //     "__v": 0
+    // }
   } catch (error) {
     // status 500 = l'erreur vient du serveur
     console.log("erreur signup:", error);
